@@ -1,1 +1,80 @@
-# gha-setup-yq
+[![StepSecurity Maintained Action](https://raw.githubusercontent.com/step-security/maintained-actions-assets/main/assets/maintained-action-banner.png)](https://docs.stepsecurity.io/actions/stepsecurity-maintained-actions)
+
+# gha-setup-yq <a href="https://github.com/step-security/gha-setup-yq/" title="GitHub Repo"><img height="30" src="https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/github.svg?sanitize=true"></a>
+
+
+1. [What is it?](#what-is-it)
+1. [Usage](#usage)
+1. [License](#license)
+
+
+## <a name="what-is-it"></a>What is it?
+
+**gha-setup-yq** is a GitHub action to install the [yq](https://github.com/mikefarah/yq/releases/) command-line YAML, JSON, XML, CSV and properties parser/processor.
+
+
+## <a name="usage"></a>Usage
+
+In your GitHub Actions workflow specify:
+
+### Installing the latest version:
+
+```yaml
+name: Build
+on: [ push, pull_request ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Setup yq
+      uses: step-security/gha-setup-yq@v1
+
+    - name: Use yq
+      run: |
+        yq --version
+        echo 'greeting: "Hello World"' | yq -e ".greeting"
+```
+
+### Installing a specific version:
+
+```yaml
+name: Build
+on: [ push, pull_request ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Setup yq 4.30.6
+      uses: step-security/gha-setup-yq@v1
+      with:
+        use-cache: true
+        version: 4.30.6
+
+    - name: Use yq
+      run: |
+        yq --version
+        echo 'greeting: "Hello World"' | yq -e ".greeting"
+```
+
+### Configuration parameters and default values
+
+```yaml
+with:
+  version: any    # yq version to install, possible values:
+                  # - "any" -> meaning if yq is installed already or found in cache, then just use that version
+                  # - "latest"
+                  # - a version number, e.g. '4.30.8'
+  use-cache: true # if the downloaded yq binary should be cached using the GHA caching service
+```
+
+
+## <a name="license"></a>License
+
+All files are released under the [Apache License 2.0](LICENSE).
+
+Individual files contain the following tag instead of the full license text:
+```
+SPDX-License-Identifier: Apache-2.0
+```
+
+This enables machine processing of license information based on the SPDX License Identifiers that are available here: https://spdx.org/licenses/.
