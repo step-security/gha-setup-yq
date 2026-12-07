@@ -1,0 +1,12 @@
+{
+  "$comment": "Managed automatically when syncing with upstream. Do not edit by hand.",
+  "schema_version": 1,
+  "onboarding_type": "copied",
+  "action_type": "composite",
+  "upstream": {
+    "repository": "vegardit/gha-setup-yq",
+    "synced_tag": "1.1.1",
+    "synced_commit": "95fc563100306ca9918e9d18f38e85430ba285bc",
+    "archived": false
+  }
+}
